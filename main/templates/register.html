@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+    <h2>Register</h2>
+
+    {% if form.errors %}
+        <div class="error-box">
+            <strong>Please fix the following errors:</strong>
+            <ul>
+                {% for field in form %}
+                    {% for error in field.errors %}
+                        <li>{{ field.label }}: {{ error }}</li>
+                    {% endfor %}
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        
+        <div class="password-requirements">
+            <strong>Password requirements</strong>
+            <ul>
+                <li>At least 8 characters</li>
+                <li>Cannot be entirely numeric</li>
+                <li>Cannot be too similar to your username</li>
+                <li>Cannot be a commonly used password</li>
+            </ul>
+        </div>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already have an account? <a href="{% url 'main:login' %}">Login</a></p>
+
+    <hr style="margin: 40px 0; border: none; border-top: 1px solid var(--gray-200);">
+
+    <h3>Alternative Custom Registration</h3>
+    <form method="POST">
+        {% csrf_token %}
+        <label>Username:</label>
+        <input type="text" name="username" placeholder="Username" required>
+
+        <label>Name:</label>
+        <input type="text" name="name" placeholder="Name" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" placeholder="Email" required>
+
+        <label>Age:</label>
+        <input type="number" name="age" placeholder="Age" required>
+
+        <label>Faculty:</label>
+        <input type="text" name="facult" placeholder="Faculty" required>
+
+        <label>Password:</label>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <button type="submit">Register</button>
+    </form>
+{% endblock %}

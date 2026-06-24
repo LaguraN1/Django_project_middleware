@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}About Us{% endblock %}
+
+{% block content %}
+    <div class="home-header">
+        <h1>About Us</h1>
+        <p>Learn more about our mission and the team behind the platform.</p>
+    </div>
+
+    <div class="content-card" style="margin-top: 0; margin-bottom: 32px;">
+        <h2>Our Mission</h2>
+        <p>We are building innovative, technology-driven solutions designed to streamline everyday processes. Whether it's integrating smarter tools or providing reliable services, our goal is to make the digital experience seamless, secure, and user-friendly.</p>
+    </div>
+
+    <h2>The Team</h2>
+    <div class="home-grid" style="margin-bottom: 32px;">
+        
+        <div class="home-card">
+            <span class="home-card-icon">👨‍💻</span>
+            <h2>Lagurashvili Nodo</h2>
+            <p style="color: var(--black); font-weight: 500; margin-bottom: 8px;">Co-Founder & Developer</p>
+            <p>Driving the technical architecture, prompt engineering, and product vision to deliver cutting-edge solutions.</p>
+        </div>
+
+        <div class="home-card">
+            <span class="home-card-icon">🤝</span>
+            <h2>Partner Name</h2>
+            <p style="color: var(--black); font-weight: 500; margin-bottom: 8px;">Co-Founder & Operations</p>
+            <p>Managing strategy, branding, and business development to bring our services to the market.</p>
+        </div>
+
+    </div>
+
+    <div class="content-card">
+        <h2>Get in Touch</h2>
+        <p>Have questions, feedback, or want to collaborate? We'd love to hear from you.</p>
+        <p><a href="mailto:contact@yourdomain.com">contact@yourdomain.com</a></p>
+    </div>
+
+    {% if user.is_staff %}
+        <div class="staff-box" style="margin-top: 32px;">
+            <h2>Staff Info</h2>
+            <p>You are viewing this as a staff member: <strong>{{ request.user.username }}</strong></p>
+        </div>
+    {% endif %}
+{% endblock %}

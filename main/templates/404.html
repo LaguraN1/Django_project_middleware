@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Page Not Found{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>404</h1>
+    <p>Sorry, the page you requested does not exist.</p>
+    <a href="{% url 'main:home' %}">Return Home</a>
+</div>
+{% endblock %}

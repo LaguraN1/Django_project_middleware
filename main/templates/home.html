@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+    <div class="home-header">
+        <h1>Welcome back, {{ request.user.username }}.</h1>
+        <p>You are logged in and have access to all protected pages.</p>
+    </div>
+
+    <div class="home-grid">
+        <a href="{% url 'main:profile' %}" class="home-card">
+            <span class="home-card-icon">👤</span>
+            <h2>Profile</h2>
+            <p>View and edit your name and email address.</p>
+        </a>
+
+        <a href="{% url 'main:change_password' %}" class="home-card">
+            <span class="home-card-icon">🔑</span>
+            <h2>Change Password</h2>
+            <p>Update your account password securely.</p>
+        </a>
+
+        <a href="{% url 'main:about' %}" class="home-card">
+            <span class="home-card-icon">ℹ️</span>
+            <h2>About</h2>
+            <p>Learn more about this project.</p>
+        </a>
+    </div>
+
+    <div class="account-info">
+        <p><strong>Username</strong> {{ request.user.username }}</p>
+        <p><strong>Email</strong> {{ request.user.email|default:"—" }}</p>
+        <p><strong>Joined</strong> {{ request.user.date_joined|date:"F j, Y" }}</p>
+        {% if request.user.first_name or request.user.last_name %}
+            <p><strong>Name</strong> {{ request.user.first_name }} {{ request.user.last_name }}</p>
+        {% endif %}
+    </div>
+
+    {% if user.is_staff %}
+        <div class="staff-box">
+            <h2>Staff Area</h2>
+            <p>You have staff access. You can manage the application via the admin panel.</p>
+            <a href="/admin/">Open Admin Panel →</a>
+        </div>
+    {% endif %}
+{% endblock %}

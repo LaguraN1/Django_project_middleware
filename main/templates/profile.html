@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+    <div class="home-header">
+        <h1>My Profile</h1>
+        <p>Manage your account settings and personal information.</p>
+    </div>
+
+    <div class="account-info" style="margin-bottom: 32px;">
+        <p><strong>Username</strong> {{ request.user.username }}</p>
+        <p><strong>Email</strong> {{ request.user.email|default:"Not provided" }}</p>
+        <p><strong>Joined</strong> {{ request.user.date_joined|date:"F j, Y" }}</p>
+        
+        {% if request.user.is_staff %}
+            <p>
+                <strong>Role</strong> 
+                <span style="color: #166534; background: #bbf7bb; padding: 2px 8px; border-radius: var(--radius); font-size: 0.8rem; font-weight: 600;">
+                    Staff Member
+                </span>
+            </p>
+        {% endif %}
+    </div>
+
+    <div class="home-grid" style="margin-bottom: 32px; max-width: 100%;">
+        <a href="{% url 'main:change_password' %}" class="home-card">
+            <span class="home-card-icon">🔐</span>
+            <h2>Security</h2>
+            <p>Update your password to keep your account secure.</p>
+        </a>
+        
+        </div>
+
+    <div class="content-card">
+        <h2 style="margin-bottom: 16px;">Update Details</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            
+            <div style="margin-top: 12px; display: flex; align-items: center; gap: 16px;">
+                <button type="submit">Save Changes</button>
+                <a href="{% url 'main:home' %}" style="color: var(--gray-400); text-decoration: none; font-size: 0.9375rem; font-weight: 500;">Cancel</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}
